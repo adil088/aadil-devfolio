@@ -11,10 +11,10 @@ import {
 } from "framer-motion";
 
 const stats = [
-  { label: "Bench", value: 15, max: 100, unit: "kg" },
-  { label: "Squat", value: 20, max: 100, unit: "kg" },
-  { label: "Leg Press", value: 50, max: 150, unit: "kg" },
-  { label: "Shoulder", value: 25, max: 80, unit: "kg" },
+  { label: "Bench", value: 30, max: 100, unit: "kg" },
+  { label: "Squat", value: 40, max: 100, unit: "kg" },
+  { label: "Leg Press", value: 60, max: 150, unit: "kg" },
+  { label: "Shoulder", value: 30, max: 80, unit: "kg" },
   { label: "Deadlift", value: 60, max: 150, unit: "kg" },
 ];
 function AnimatedNumber({ value }) {

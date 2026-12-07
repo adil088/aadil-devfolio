@@ -18,7 +18,7 @@ ChartJS.register(RadialLinearScale, PointElement, LineElement, Filler, Tooltip);
 // ---- CONFIG ----
 const labels = ["Bench", "Squat", "Leg Press", "Shoulder", "Deadlift"];
 
-const rawValues = [15, 20, 50, 25, 60];
+const rawValues = [30, 40, 60, 30, 60];
 const maxValues = [100, 100, 150, 85, 150];
 
 const normalizedValues = rawValues.map((v, i) => (v / maxValues[i]) * 100);
