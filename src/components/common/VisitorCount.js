@@ -19,12 +19,33 @@ function getOrdinalSuffix(n) {
 export default function VisitorCount() {
   const pathname = usePathname();
   const [visitors, setVisitors] = useState(null);
+  const [failedPath, setFailedPath] = useState(null);
 
   useEffect(() => {
-    fetch(`/api/visitors?path=${pathname}`, { cache: "no-store" })
-      .then((res) => res.json())
-      .then((data) => setVisitors(data.visitors))
-      .catch(() => setVisitors(0));
+    const params = new URLSearchParams({ path: pathname });
+    let active = true;
+
+    fetch(`/api/visitors?${params}`, { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error("Unable to load visitor count");
+        return res.json();
+      })
+      .then((data) => {
+        if (!Number.isInteger(data.visitors) || data.visitors < 0) {
+          throw new Error("Invalid visitor count response");
+        }
+        if (active) {
+          setVisitors(data.visitors);
+          setFailedPath(null);
+        }
+      })
+      .catch(() => {
+        if (active) setFailedPath(pathname);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [pathname]);
 
   return (
@@ -34,12 +55,18 @@ export default function VisitorCount() {
       </div>
 
       <p>
-        You are the{" "}
-        <span className="font-semibold">
-          {visitors ?? "..."}
-          {visitors && <sup>{getOrdinalSuffix(visitors)}</sup>}
-        </span>{" "}
-        visitor
+        {failedPath === pathname ? (
+          "Visitor count unavailable"
+        ) : (
+          <>
+            You are the{" "}
+            <span className="font-semibold">
+              {visitors ?? "..."}
+              {visitors !== null && <sup>{getOrdinalSuffix(visitors)}</sup>}
+            </span>{" "}
+            visitor
+          </>
+        )}
       </p>
     </div>
   );
