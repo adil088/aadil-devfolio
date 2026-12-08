@@ -57,6 +57,7 @@ export function getProjectPostBySlug(slug) {
       status: frontmatter.status, // "Working" | "Building"
 
       featured: Boolean(frontmatter.featured),
+      showOnHome: Boolean(frontmatter.showOnHome),
       challenges: frontmatter.challenges ?? [],
       learnings: frontmatter.learnings ?? [],
       tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
